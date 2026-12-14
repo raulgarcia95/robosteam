@@ -453,7 +453,7 @@ const lab = u => `${u.curs} · ${triS(u.tri)}`;
 function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim(); }
 function pic(id){
   const t = T[id];
-  if(t && t.img) return `<span class="ph${id==="bluebot"?" blue":""}${/\.jpg$/.test(t.img)?" photo":""}"><img src="${esc(t.img)}" alt="${esc(t.nom)}" loading="lazy"></span>`;
+  if(t && t.img) return `<span class="ph${/\.jpg$/.test(t.img) && id !== "cospaces"?" photo":""}"><img src="${esc(t.img)}" alt="${esc(t.nom)}" loading="lazy"></span>`;
   return `<span class="ph" aria-hidden="true">${DRAW[id] || DRAW.toon}</span>`;
 }
 function sentence(s){
